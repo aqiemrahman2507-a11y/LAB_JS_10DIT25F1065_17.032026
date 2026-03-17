@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marks Processing Lab</title>
+
+  <!-- Bootstrap CDN CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h1 class="h5 mb-2">Marks Processing Lab</h1>
+            <p class="text-muted mb-3">
+              Enter marks (comma separated). Use Step 1 first, then Step 2.
+            </p>
+
+            <div class="mb-3">
+              <label class="form-label">Marks (comma separated)</label>
+              <input type="text" id="marks" class="form-control" placeholder="e.g. 60,45,80,30">
+              <div class="form-text">PASS rule: mark &ge; 50</div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+              <button id="btnDoWhile" class="btn btn-success">Step 1: Total & Average (DO-WHILE)</button>
+              <button id="btnFor" class="btn btn-primary">Step 2: Count PASS/FAIL (FOR)</button>
+              <button id="btnClear" class="btn btn-dark">Clear</button>
+            </div>
+
+            <hr>
+
+            <div id="output" class="alert alert-secondary mb-0">
+              Result will appear here
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS (for components) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Your JS code -->
+  <script>
+    console.clear();
+    console.log("script connected");
+
+    const marksInput = document.getElementById("marks");
+    const btnDoWhile = document.getElementById("btnDoWhile");
+    const btnFor = document.getElementById("btnFor");
+    const btnClear = document.getElementById("btnClear");
+    const output = document.getElementById("output");
+
+    console.log(marksInput, btnDoWhile, btnFor, btnClear, output);
+
+    function getMarksArray() {
+      let text = marksInput.value;
+      return text.split(",").map(x => Number(x.trim()));
+    }
+
+    function calculateStats() {
+      console.clear();
+      console.log("=== DO-WHILE: TOTAL & AVERAGE ===");
+      let marks = getMarksArray();
+      let i = 0;
+      let total = 0;
+      do {
+        total += marks[i];
+        i++;
+      } while (i < marks.length);
+      let average = total / marks.length;
+      console.log("Total =", total);
+      console.log("Average =", average.toFixed(2));
+      output.className = "alert alert-info mb-0";
+      output.innerHTML =
+        "Total Marks = <b>" + total + "</b><br>" +
+        "Average Marks = <b>" + average.toFixed(2) + "</b>";
+
+    }
+
+    function countPassFail() {
+
+      console.clear();
+      console.log("=== FOR LOOP: PASS / FAIL COUNT ===");
+
+      let marks = getMarksArray();
+
+      let pass = 0;
+      let fail = 0;
+
+      for (let i = 0; i < marks.length; i++) {
+        if (marks[i] >= 50) {
+          pass++;
+          console.log("Mark", i + 1, "=", marks[i], "-> PASS");
+
+        }
+      }
+
+      fail = marks.length - pass; console.log("Total PASS =", pass);
+
+      output.className = "alert alert-success mb-0";
+      output.innerHTML =
+        "Total PASS = <b>" + pass + "</b><br>" +
+        "Total FAIL = <b>" + fail + "</b>";
+    }
+
+    function clearOutput() {
+      console.clear();
+      output.className = "alert alert-secondary mb-0";
+      output.innerHTML = "Result cleared";
+      marksInput.value = "";
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      btnDoWhile.addEventListener("click", calculateStats);
+      btnFor.addEventListener("click", countPassFail);
+      btnClear.addEventListener("click", clearOutput);
+    });
+
+  </script>
+</body>
+
+</html>
